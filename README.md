@@ -1,16 +1,51 @@
 # Flexi edTech SYSTEMS Admin PWA
 
-Responsive installable PWA for Engineering bookings, Jarvis waitlist and SchoolEasy demo requests. Includes sign-in, enquiry overview, search/filter, detail view, status updates and CSV export.
+Installable admin workspace for the Flexi edTech SYSTEMS ecosystem.
 
-## Setup required before live use
-1. Create a dedicated Supabase project for Flexi edTech SYSTEMS (separate from Jarvis Tutor).
-2. Run supabase/schema.sql in Supabase SQL Editor.
-3. Create an administrator in Supabase Authentication using email/password.
-4. Add that Auth user's UUID to public.admin_users: INSERT INTO public.admin_users(user_id) VALUES ('AUTH-USER-UUID');
-5. Put the Project URL and anon/publishable key in config.js. Never put a service_role key in browser code.
-6. Deploy this repository to an HTTPS host.
+## Connected backend
 
-The public website forms are not connected yet. They must be wired to these tables, preferably through a Cloudflare Worker that validates and writes submissions. Until that is done, the dashboard will not show submissions. No fake sample leads are used.
+- Supabase project: `jswswggcfgvvjrcgtmuo`
+- API URL: `https://jswswggcfgvvjrcgtmuo.supabase.co`
+- Public intake endpoint: `/functions/v1/public-submit`
+- Database schema: `supabase/schema.sql`
+
+The dashboard uses the public publishable key in `config.js`. Never place a Supabase service-role/secret key in browser code.
+
+## Current modules
+
+- Engineering service bookings
+- Jarvis AI waitlist
+- SchoolEasy demo requests
+- General contact messages
+- Admin sign-in, enquiry search/filter, details, status updates and CSV export
+
+Newsletter subscribers have a database table and intake endpoint, ready for a website signup form to be connected.
+
+## First administrator
+
+1. Create an administrator with email/password in Supabase Authentication.
+2. Copy that user's Auth UUID.
+3. Run this in the Supabase SQL Editor, replacing the UUID and display name:
+
+```sql
+insert into public.admin_users(user_id, display_name)
+values ('AUTH-USER-UUID', 'Administrator');
+```
+
+Only approved Auth users can enter the dashboard. Public website visitors submit through the Edge Function; they do not receive direct table write access.
+
+## Deploy
+
+Deploy this repository to an HTTPS host (GitHub Pages is supported). Then open the deployed URL and sign in with the approved administrator account.
 
 ## Install
-Desktop: Chrome/Edge Install option. Android: Chrome Install/Add to Home Screen. iPhone/iPad: Safari Share → Add to Home Screen.
+
+- Desktop/Android: use the browser's Install option.
+- iPhone/iPad: Safari → Share → Add to Home Screen.
+
+## Security notes
+
+- All public tables have Row Level Security enabled.
+- Anonymous direct database access is revoked.
+- Public form requests are validated and rate-limited (10 submissions per IP per minute).
+- The Edge Function uses the server-side Supabase service key; it is never included in this repository.
