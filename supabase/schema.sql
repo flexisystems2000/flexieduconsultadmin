@@ -65,6 +65,7 @@ create index if not exists schooleasy_demo_created_at_idx on public.schooleasy_d
 create index if not exists schooleasy_demo_status_idx on public.schooleasy_demo_requests(status);
 create index if not exists contact_messages_created_at_idx on public.contact_messages(created_at desc);
 create index if not exists contact_messages_status_idx on public.contact_messages(status);
+create index if not exists system_audit_logs_actor_user_id_idx on public.system_audit_logs(actor_user_id);
 
 alter table public.admin_users enable row level security;
 alter table public.engineering_bookings enable row level security;
