@@ -34,9 +34,11 @@ values ('AUTH-USER-UUID', 'Administrator');
 
 Only approved Auth users can enter the dashboard. Public website visitors submit through the Edge Function; they do not receive direct table write access.
 
-## Deploy
+## Live deployment
 
-Deploy this repository to an HTTPS host (GitHub Pages is supported). Then open the deployed URL and sign in with the approved administrator account.
+Admin dashboard: https://flexi-edtech-admin.vercel.app
+
+Vercel project: `flexi-edtech-admin` (production branch: `main`). New pushes to the linked GitHub repository deploy automatically. Open the dashboard URL and sign in with the approved administrator account.
 
 ## Install
 
