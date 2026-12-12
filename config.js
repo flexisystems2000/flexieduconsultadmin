@@ -1,2 +1,2 @@
-/* Supabase project credentials. Use only the anon/publishable key. Never use service_role here. */
-window.FLEXI_CONFIG={supabaseUrl:"",supabaseAnonKey:""};
+/* Public Supabase project settings. Publishable key only; never put a service-role key here. */
+window.FLEXI_CONFIG={"supabaseUrl":"https://jswswggcfgvvjrcgtmuo.supabase.co","supabaseAnonKey":"sb_publishable_vrvEWd6sOA0wn6VR-mHqlw_JXvdTVla"};
